@@ -28,7 +28,7 @@ void Application::Init()
     // underflows to SIZE_MAX when threads are cleaned up after the default
     // 250ms idle timeout, permanently preventing new thread creation.
     // Use a longer idle timeout to avoid triggering the underflow.
-    cpr::async::startup(1, std::thread::hardware_concurrency(), std::chrono::minutes(5));
+    cpr::async::startup(1, std::thread::hardware_concurrency());
 
     auto err = glz::read_file_json(mGameplayDef, "data/gameplay.json", std::string{});
     if (err) {
